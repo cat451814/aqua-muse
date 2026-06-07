@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUA MUSE — 轻奢品牌电商</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --bg-white: #fafbfc;
+    --bg-warm: #f3f4f6;
+    --bg-card: #ffffff;
+    --brand-cyan: #0ea5c6;
+    --brand-cyan-deep: #0891b2;
+    --brand-cyan-light: #22d3ee;
+    --brand-cyan-ghost: rgba(14, 165, 198, 0.06);
+    --brand-cyan-border: rgba(14, 165, 198, 0.18);
+    --brand-cyan-border-hover: rgba(8, 145, 178, 0.35);
+    --brand-cyan-glow: rgba(14, 165, 198, 0.12);
+    --text-primary: #1a1f24;
+    --text-secondary: #4a5568;
+    --text-dim: #8a94a3;
+    --text-white: #f8fafc;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+    background: var(--bg-white);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== NAV ========== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(24px, 5vw, 80px); height: 72px;
+    background: rgba(250, 251, 252, 0.78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(14, 165, 198, 0.08);
+    transition: all 0.45s var(--ease-out-expo);
+  }
+  .nav.scrolled {
+    background: rgba(250, 251, 252, 0.9);
+    box-shadow: 0 4px 32px rgba(14, 165, 198, 0.04);
+    border-bottom-color: rgba(14, 165, 198, 0.14);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--text-primary); text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--brand-cyan), var(--brand-cyan-deep));
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #fff; font-weight: 900;
+    box-shadow: 0 0 22px rgba(14, 165, 198, 0.25);
+    animation: logo-shimmer 3.5s ease-in-out infinite;
+  }
+  @keyframes logo-shimmer {
+    0%, 100% { box-shadow: 0 0 22px rgba(14, 165, 198, 0.25); }
+    50% { box-shadow: 0 0 36px rgba(14, 165, 198, 0.4); }
+  }
+
+  .nav-links { display: flex; gap: clamp(22px, 3vw, 40px); list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.86rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.3s; position: relative; padding: 4px 0;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px;
+    background: var(--brand-cyan); transition: width 0.35s var(--ease-out-expo);
+  }
+  .nav-links a:hover { color: var(--brand-cyan); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg-warm); border: 1px solid rgba(14, 165, 198, 0.1);
+    color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; transition: all 0.3s var(--ease-out-quart);
+    position: relative;
+  }
+  .nav-icon:hover { border-color: var(--brand-cyan); color: var(--brand-cyan); background: var(--brand-cyan-ghost); }
+  .nav-icon .cart-badge {
+    position: absolute; top: -4px; right: -4px; width: 18px; height: 18px;
+    background: var(--brand-cyan); border-radius: 50%; font-size: 0.64rem;
+    color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  .btn-login {
+    background: linear-gradient(135deg, var(--brand-cyan), var(--brand-cyan-deep));
+    color: #fff; border: none; padding: 8px 24px; border-radius: 24px;
+    font-size: 0.84rem; font-weight: 600; font-family: inherit; cursor: pointer;
+    letter-spacing: 0.04em; transition: all 0.35s var(--ease-out-quart);
+  }
+  .btn-login:hover { box-shadow: 0 0 28px rgba(14, 165, 198, 0.35); transform: translateY(-1px); }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative; height: 100vh; min-height: 720px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f0f7f9 0%, #f8fafb 40%, var(--bg-white) 100%);
+  }
+  #three-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 65% 55% at 50% 45%, transparent 0%, rgba(240,247,249,0.5) 55%, rgba(250,251,252,0.9) 100%);
+    z-index: 1; pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 720px; padding: 0 24px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 20px; border-radius: 28px;
+    background: var(--brand-cyan-ghost); border: 1px solid var(--brand-cyan-border);
+    font-size: 0.74rem; color: var(--brand-cyan-deep); letter-spacing: 0.1em;
+    margin-bottom: 32px; font-weight: 500; text-transform: uppercase;
+  }
+  .hero-eyebrow .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--brand-cyan);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--brand-cyan); }
+    50% { opacity: 0.35; box-shadow: 0 0 12px var(--brand-cyan-light); }
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.08; margin-bottom: 18px; color: var(--text-primary);
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--brand-cyan) 0%, var(--brand-cyan-deep) 50%, #06b6d4 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+    color: var(--text-secondary); max-width: 480px; margin: 0 auto 40px;
+    font-weight: 300; letter-spacing: 0.03em; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand-cyan), var(--brand-cyan-deep));
+    color: #fff; border: none; padding: 15px 40px; border-radius: 32px;
+    font-size: 0.92rem; font-weight: 700; font-family: inherit; cursor: pointer;
+    letter-spacing: 0.04em; transition: all 0.4s var(--ease-out-expo);
+    box-shadow: 0 0 40px rgba(14, 165, 198, 0.18);
+  }
+  .btn-primary:hover { box-shadow: 0 0 64px rgba(14, 165, 198, 0.3); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; border: 1px solid var(--brand-cyan-border);
+    color: var(--brand-cyan-deep); padding: 15px 40px; border-radius: 32px;
+    font-size: 0.92rem; font-weight: 600; font-family: inherit; cursor: pointer;
+    letter-spacing: 0.04em; transition: all 0.4s var(--ease-out-expo);
+  }
+  .btn-ghost:hover { border-color: var(--brand-cyan); background: var(--brand-cyan-ghost); }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: var(--text-dim); font-size: 0.7rem; letter-spacing: 0.12em;
+    animation: float-hint 2.8s ease-in-out infinite;
+  }
+  .scroll-hint .line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--brand-cyan), transparent); }
+  @keyframes float-hint {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.6; }
+    50% { transform: translateX(-50%) translateY(10px); opacity: 1; }
+  }
+
+  /* ========== PRODUCTS ========== */
+  .products {
+    position: relative; padding: 120px clamp(20px, 8vw, 120px) 100px;
+    background: var(--bg-white);
+  }
+  .products::before {
+    content: ''; position: absolute; top: 0; left: 5%; right: 5%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand-cyan-border), transparent);
+  }
+  .section-header { text-align: center; margin-bottom: 76px; }
+  .section-header .section-tag {
+    display: inline-block; padding: 4px 18px; border-radius: 20px;
+    background: var(--brand-cyan-ghost); border: 1px solid var(--brand-cyan-border);
+    font-size: 0.72rem; color: var(--brand-cyan-deep); letter-spacing: 0.1em;
+    margin-bottom: 20px; font-weight: 500; text-transform: uppercase;
+  }
+  .section-header h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -0.02em;
+    margin-bottom: 12px; color: var(--text-primary);
+  }
+  .section-header h2 .accent { color: var(--brand-cyan); }
+  .section-header p { color: var(--text-secondary); font-size: 1rem; max-width: 440px; margin: 0 auto; font-weight: 300; }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 22px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .prod-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(14, 165, 198, 0.1);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.5s var(--ease-out-expo);
+    position: relative; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+  .prod-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(14,165,198,0.04) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.5s var(--ease-out-expo);
+  }
+  .prod-card:hover {
+    border-color: var(--brand-cyan-border-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(14, 165, 198, 0.06), 0 0 60px rgba(14, 165, 198, 0.03);
+  }
+  .prod-card:hover::before { opacity: 1; }
+
+  .prod-card-inner { padding: 34px 30px 26px; position: relative; z-index: 1; }
+  .prod-icon {
+    width: 50px; height: 50px; border-radius: var(--radius-md);
+    background: var(--brand-cyan-ghost); border: 1px solid var(--brand-cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 20px;
+    transition: all 0.4s var(--ease-out-expo);
+  }
+  .prod-card:hover .prod-icon {
+    background: rgba(14,165,198,0.12); border-color: var(--brand-cyan);
+    box-shadow: 0 0 20px rgba(14,165,198,0.12);
+  }
+  .prod-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); letter-spacing: -0.01em; }
+  .prod-card .prod-count { color: var(--text-dim); font-size: 0.76rem; margin-bottom: 14px; font-weight: 400; }
+
+  .prod-subs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: all 0.55s var(--ease-out-expo);
+  }
+  .prod-card.expanded .prod-subs { max-height: 200px; opacity: 1; margin-top: 2px; }
+  .prod-subs .sub-tag {
+    padding: 5px 14px; border-radius: 16px;
+    background: rgba(14,165,198,0.04); border: 1px solid rgba(14,165,198,0.1);
+    color: var(--text-secondary); font-size: 0.74rem; font-weight: 400;
+    transition: all 0.3s var(--ease-out-quart); cursor: pointer;
+  }
+  .prod-subs .sub-tag:hover {
+    background: rgba(14,165,198,0.12); border-color: var(--brand-cyan);
+    color: var(--brand-cyan-deep);
+  }
+  .prod-expand-hint {
+    margin-top: 16px; font-size: 0.7rem; color: var(--text-dim);
+    display: flex; align-items: center; gap: 6px; letter-spacing: 0.04em;
+    transition: color 0.3s;
+  }
+  .prod-card:hover .prod-expand-hint { color: var(--brand-cyan); }
+  .prod-expand-hint .arrow {
+    display: inline-block; transition: transform 0.4s var(--ease-out-expo);
+  }
+  .prod-card.expanded .prod-expand-hint .arrow { transform: rotate(180deg); }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    border-top: 1px solid rgba(14,165,198,0.06);
+    padding: 36px clamp(24px, 5vw, 80px);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    background: #f5f6f8;
+  }
+  .footer-socials { display: flex; gap: 22px; margin-bottom: 2px; }
+  .footer-socials a {
+    color: var(--text-dim); text-decoration: none; font-size: 0.8rem;
+    transition: color 0.3s; letter-spacing: 0.03em;
+  }
+  .footer-socials a:hover { color: var(--brand-cyan); }
+  .footer .copyright { color: var(--text-dim); font-size: 0.78rem; letter-spacing: 0.02em; }
+  .footer .beian { color: var(--text-dim); font-size: 0.74rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .footer .beian a { color: var(--text-dim); text-decoration: none; transition: color 0.3s; }
+  .footer .beian a:hover { color: var(--brand-cyan); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .prod-grid { grid-template-columns: 1fr; max-width: 480px; }
+    .hero h1 { font-size: 2.2rem; }
+    .btn-login { padding: 6px 18px; font-size: 0.76rem; }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; max-width: 280px; text-align: center; }
+    .prod-card-inner { padding: 26px 22px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">A</div>
+    <span>AQUA MUSE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">首页</a></li>
+    <li><a href="#products">全部商品</a></li>
+    <li><a href="#">新品专区</a></li>
+    <li><a href="#">品牌故事</a></li>
+    <li><a href="#">客户服务</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="搜索">⌕</button>
+    <button class="nav-icon" aria-label="购物车"><span class="cart-badge">2</span>♡</button>
+    <button class="btn-login">会员登录</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="dot"></span>Premium Lifestyle Brand</div>
+    <h1>轻奢生活<br><span class="accent">始于质感</span></h1>
+    <p>以匠心工艺与纯粹设计，为每一件生活好物注入灵魂 — 探索 AQUA MUSE 限定系列</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">探索新品</button>
+      <button class="btn-ghost">品牌故事</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="products">
+  <div class="section-header">
+    <div class="section-tag">Collection</div>
+    <h2>臻选<span class="accent">好物</span></h2>
+    <p>六大品类精心甄选，每一件都是对品质生活的诚意表达</p>
+  </div>
+
+  <div class="prod-grid">
+    <!-- 爆款主推 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">✦</div>
+        <h3>爆款主推</h3>
+        <div class="prod-count">Bestsellers · 28 件</div>
+        <div class="prod-subs">
+          <span class="sub-tag">本周热销</span>
+          <span class="sub-tag">口碑精选</span>
+          <span class="sub-tag">编辑推荐</span>
+          <span class="sub-tag">明星同款</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+
+    <!-- 新品上市 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">◈</div>
+        <h3>新品上市</h3>
+        <div class="prod-count">New Arrivals · 16 件</div>
+        <div class="prod-subs">
+          <span class="sub-tag">本季新品</span>
+          <span class="sub-tag">限定首发</span>
+          <span class="sub-tag">预售专区</span>
+          <span class="sub-tag">设计师联名</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+
+    <!-- 系列单品 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">▣</div>
+        <h3>系列单品</h3>
+        <div class="prod-count">Series · 42 件</div>
+        <div class="prod-subs">
+          <span class="sub-tag">家居系列</span>
+          <span class="sub-tag">出行系列</span>
+          <span class="sub-tag">办公系列</span>
+          <span class="sub-tag">数码配件</span>
+          <span class="sub-tag">香氛系列</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+
+    <!-- 专属周边 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">◎</div>
+        <h3>专属周边</h3>
+        <div class="prod-count">Exclusive · 20 件</div>
+        <div class="prod-subs">
+          <span class="sub-tag">品牌帆布袋</span>
+          <span class="sub-tag">限定笔记本</span>
+          <span class="sub-tag">定制水杯</span>
+          <span class="sub-tag">贴纸套装</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+
+    <!-- 品牌礼盒 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">⬡</div>
+        <h3>品牌礼盒</h3>
+        <div class="prod-count">Gift Box · 14 件</div>
+        <div class="prod-subs">
+          <span class="sub-tag">节日礼盒</span>
+          <span class="sub-tag">商务赠礼</span>
+          <span class="sub-tag">定制套装</span>
+          <span class="sub-tag">限定包装</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+
+    <!-- 限时活动 -->
+    <div class="prod-card" onclick="toggleCard(this)">
+      <div class="prod-card-inner">
+        <div class="prod-icon">⚡</div>
+        <h3>限时活动</h3>
+        <div class="prod-count">Promotions · 进行中</div>
+        <div class="prod-subs">
+          <span class="sub-tag">满减优惠</span>
+          <span class="sub-tag">秒杀专区</span>
+          <span class="sub-tag">会员专享</span>
+          <span class="sub-tag">拼团活动</span>
+        </div>
+        <div class="prod-expand-hint">展开分类 <span class="arrow">▾</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-socials">
+    <a href="#">小红书</a>
+    <a href="#">微信公众号</a>
+    <a href="#">微博</a>
+    <a href="#">Instagram</a>
+    <a href="#">在线客服</a>
+  </div>
+  <div class="copyright">© 2026 AQUA MUSE. All rights reserved. Crafted with care.</div>
+  <div class="beian">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备XXXXXXXX号-1</a>
+    <span>|</span>
+    <span>粤公网安备 XXXXXXXXXXXXX号</span>
+  </div>
+</footer>
+
+<!-- ===== THREE.JS ===== -->
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0.2, 9);
+
+// --- Brand Symbol: Diamond / Octahedron ---
+const coreGroup = new THREE.Group();
+scene.add(coreGroup);
+
+// Inner octahedron (gem)
+const octaGeo = new THREE.OctahedronGeometry(0.85, 0);
+const octaMat = new THREE.MeshBasicMaterial({
+  color: 0x0ea5c6, wireframe: true, transparent: true, opacity: 0.2
+});
+const octa = new THREE.Mesh(octaGeo, octaMat);
+coreGroup.add(octa);
+
+// Outer octahedron
+const octaOuterGeo = new THREE.OctahedronGeometry(1.1, 1);
+const octaOuterMat = new THREE.MeshBasicMaterial({
+  color: 0x0891b2, wireframe: true, transparent: true, opacity: 0.08
+});
+const octaOuter = new THREE.Mesh(octaOuterGeo, octaOuterMat);
+coreGroup.add(octaOuter);
+
+// Ring
+const ringGeo = new THREE.TorusGeometry(1.4, 0.012, 16, 80);
+const ringMat = new THREE.MeshBasicMaterial({
+  color: 0x22d3ee, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false
+});
+const ring = new THREE.Mesh(ringGeo, ringMat);
+ring.rotation.x = Math.PI * 0.45;
+ring.rotation.y = Math.PI * 0.2;
+coreGroup.add(ring);
+
+const ring2Geo = new THREE.TorusGeometry(1.65, 0.008, 16, 64);
+const ring2Mat = new THREE.MeshBasicMaterial({
+  color: 0x0ea5c6, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false
+});
+const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+ring2.rotation.x = Math.PI * 0.6;
+ring2.rotation.y = -Math.PI * 0.3;
+coreGroup.add(ring2);
+
+// --- Orbiting Particles ---
+const orbitGroup = new THREE.Group();
+scene.add(orbitGroup);
+const orbitParticles = [];
+const orbitCount = 70;
+
+for (let i = 0; i < orbitCount; i++) {
+  const hue = Math.random();
+  const color = hue < 0.4 ? 0x0ea5c6 : hue < 0.7 ? 0x22d3ee : 0x0891b2;
+  const size = 0.018 + Math.random() * 0.04;
+  const geo = new THREE.SphereGeometry(size, 6, 6);
+  const mat = new THREE.MeshBasicMaterial({
+    color, transparent: true, opacity: 0.6 + Math.random() * 0.4,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const particle = new THREE.Mesh(geo, mat);
+  const orbitR = 1.7 + Math.random() * 2.0;
+  const angle = Math.random() * Math.PI * 2;
+  const incl = (Math.random() - 0.5) * Math.PI * 0.7;
+  const speed = 0.08 + Math.random() * 0.4;
+  particle.userData = { orbitR, angle, incl, speed, baseY: (Math.random() - 0.5) * 0.5 };
+  orbitGroup.add(particle);
+  orbitParticles.push(particle);
+}
+
+// --- Ambient Dots ---
+const dotsCount = 300;
+const dotsGeo = new THREE.BufferGeometry();
+const dotsPos = new Float32Array(dotsCount * 3);
+for (let i = 0; i < dotsCount; i++) {
+  dotsPos[i * 3] = (Math.random() - 0.5) * 12;
+  dotsPos[i * 3 + 1] = (Math.random() - 0.5) * 7;
+  dotsPos[i * 3 + 2] = (Math.random() - 0.5) * 5;
+}
+dotsGeo.setAttribute('position', new THREE.BufferAttribute(dotsPos, 3));
+const dotsMat = new THREE.PointsMaterial({
+  color: 0x22d3ee, size: 0.018, transparent: true, opacity: 0.28,
+  blending: THREE.AdditiveBlending, depthWrite: false
+});
+const dots = new THREE.Points(dotsGeo, dotsMat);
+scene.add(dots);
+
+// --- Connection Lines ---
+const connGroup = new THREE.Group();
+scene.add(connGroup);
+let connTimer = 0;
+
+function updateConnections() {
+  while (connGroup.children.length > 0) connGroup.remove(connGroup.children[0]);
+  for (let i = 0; i < 18; i++) {
+    const a = Math.floor(Math.random() * orbitParticles.length);
+    let b = Math.floor(Math.random() * orbitParticles.length);
+    if (a === b) b = (b + 1) % orbitParticles.length;
+    const pa = orbitParticles[a].position.clone();
+    const pb = orbitParticles[b].position.clone();
+    if (pa.distanceTo(pb) < 2.8) {
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([pa, pb]);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x0ea5c6, transparent: true, opacity: 0.05,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      connGroup.add(new THREE.Line(lineGeo, lineMat));
+    }
+  }
+}
+
+// --- Animation ---
+const clock = new THREE.Clock();
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const t = clock.elapsedTime;
+
+  coreGroup.rotation.y += dt * 0.18;
+  coreGroup.rotation.x = Math.sin(t * 0.22) * 0.1;
+  coreGroup.rotation.z += dt * 0.06;
+
+  for (const p of orbitParticles) {
+    const { orbitR, incl, speed, baseY } = p.userData;
+    p.userData.angle += speed * dt;
+    const a = p.userData.angle;
+    const r = orbitR + Math.sin(t * 1.0 + a) * 0.08;
+    p.position.x = Math.cos(a) * r;
+    p.position.z = Math.sin(a) * Math.cos(incl) * r;
+    p.position.y = Math.sin(a) * Math.sin(incl) * r + baseY;
+  }
+
+  connTimer += dt;
+  if (connTimer > 2.0) { connTimer = 0; updateConnections(); }
+
+  dots.rotation.y += dt * 0.03;
+  dots.rotation.x += dt * 0.015;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+updateConnections();
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+<!-- ===== INTERACTIONS ===== -->
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+  function toggleCard(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.prod-card').forEach(c => c.classList.remove('expanded'));
+    if (!wasExpanded) card.classList.add('expanded');
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.prod-card')) {
+      document.querySelectorAll('.prod-card').forEach(c => c.classList.remove('expanded'));
+    }
+  });
+
+  document.querySelectorAll('.sub-tag').forEach(tag => {
+    tag.addEventListener('click', (e) => {
+      e.stopPropagation();
+      tag.style.background = 'rgba(14,165,198,0.18)';
+      tag.style.borderColor = 'var(--brand-cyan)';
+      tag.style.color = 'var(--brand-cyan-deep)';
+      setTimeout(() => { tag.style.background = ''; tag.style.borderColor = ''; tag.style.color = ''; }, 600);
+    });
+  });
+</script>
+</body>
+</html>
